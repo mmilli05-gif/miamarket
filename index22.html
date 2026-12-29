@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiaMarket — Mode, beauté, maison à petits prix</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:#222;background:#fff}
+.top{background:#171717;color:#fff;text-align:center;padding:8px 10px;font-size:12px;letter-spacing:.3px}
+header{padding:14px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}.logo span{color:#e85b76}
+.nav{display:flex;gap:14px;font-size:13px}.nav a{color:#222;text-decoration:none}
+.search{width:100%;max-width:430px;border:1px solid #ddd;border-radius:22px;padding:11px 16px;font-size:14px;background:#f8f8f8}
+.hero{margin:14px 4%;background:linear-gradient(90deg,#f8dce2,#f7e9e7);min-height:180px;padding:25px 22px;display:flex;align-items:center;justify-content:space-between;overflow:hidden}
+.hero h1{font-size:30px;line-height:1.05;margin:0 0 8px;max-width:350px}.hero p{margin:0 0 13px;font-size:14px}.hero strong{color:#d52e56}.hero a{display:inline-block;background:#222;color:white;text-decoration:none;padding:11px 17px;font-size:13px}
+main{max-width:1100px;margin:auto;padding:8px 4% 35px}
+.categories{display:flex;gap:9px;overflow:auto;padding:12px 0 17px;white-space:nowrap}.categories button{border:0;background:#f3f3f3;border-radius:20px;padding:10px 15px;font-size:13px}.categories button.active{background:#222;color:#fff}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:10px 0}.sectionhead h2{font-size:22px;margin:8px 0}.sectionhead small{color:#777}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;border:1px solid #eee;min-width:0}.card img{width:100%;height:210px;object-fit:cover;display:block;background:#f4f4f4}.tag{position:absolute;top:8px;left:8px;background:#e84f70;color:#fff;padding:5px 7px;font-size:11px;font-weight:bold}.info{padding:9px}.name{font-size:13px;line-height:1.3;min-height:33px}.price{font-weight:bold;font-size:17px;margin:7px 0 3px}.old{font-size:11px;color:#888;text-decoration:line-through;margin-left:5px}.seller{font-size:11px;color:#888}.card button{margin-top:9px;width:100%;border:0;background:#222;color:#fff;padding:10px 5px;font-size:12px}
+.cart{margin-top:24px;padding:18px;background:#f6f6f6;text-align:center}.cart h2{font-size:19px}.cart p{font-size:13px}
+.seller{line-height:1.5}.sellerbox{margin-top:20px;padding:20px;border:1px solid #ddd;text-align:center}.sellerbox a{color:#222;font-weight:bold}
+footer{text-align:center;border-top:1px solid #eee;padding:22px;color:#777;font-size:11px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.card img{height:250px}.hero{padding:35px 5%;min-height:230px}.hero h1{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="top">PETITS PRIX • NOUVEAUTÉS • TROUVEZ VOS COUPS DE CŒUR</div>
+<header><div class="logo">mia<span>market</span></div><input class="search" id="search" placeholder="Rechercher un article..." aria-label="Rechercher"><nav class="nav"><a href="#articles">Boutique</a><a href="#vendeurs">Vendre</a><a href="#panier">🛍️ <b id="count">0</b></a></nav></header>
+<section class="hero"><div><h1>Les tendances à <strong>petits prix</strong></h1><p>Mode, beauté, maison et accessoires : faites-vous plaisir.</p><a href="#articles">Voir les articles</a></div><div style="font-size:54px">🛍️</div></section>
+<main id="articles">
+<div class="categories" id="categories"><button class="active" data-cat="Tous">Tout</button><button data-cat="Mode">Mode</button><button data-cat="Chaussures">Chaussures</button><button data-cat="Beauté">Beauté</button><button data-cat="Maison">Maison</button><button data-cat="Bijoux">Bijoux</button><button data-cat="Accessoires">Accessoires</button></div>
+<div class="sectionhead"><h2>À découvrir</h2><small>Prix démo</small></div>
+<div class="grid" id="products"></div>
+<section class="cart" id="panier"><h2>Mon panier</h2><p id="carttext">Votre panier est vide.</p><small>Panier de démonstration : aucun paiement ni commande réelle.</small></section>
+<section class="sellerbox" id="vendeurs"><h2>Vous avez une boutique ?</h2><p>Rejoignez bientôt MiaMarket et proposez vos articles.</p><a href="mailto:contact@miamarket.fr?subject=Vendre%20sur%20MiaMarket">Proposer ma boutique</a><p><small>Contact provisoire à configurer avant lancement.</small></p></section>
+</main><footer>© MiaMarket — Maquette de démonstration. Articles, vendeurs et prix fictifs.</footer>
+<script>
+const items=[
+["Top basique","Mode","4,99 €","9,99 €","-50%","https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80"],
+["Sac tendance","Accessoires","7,99 €","15,99 €","-50%","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"],
+["Boucles d'oreilles","Bijoux","2,99 €","5,99 €","-50%","https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"],
+["Soin visage","Beauté","3,99 €","7,99 €","-50%","https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=700&q=80"],
+["T-shirt tendance","Mode","5,99 €","11,99 €","-50%","https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"],
+["Décoration maison","Maison","6,99 €","12,99 €","-46%","https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80"],
+["Lunettes de soleil","Accessoires","4,49 €","8,99 €","-50%","https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"],
+["Baskets casual","Chaussures","12,99 €","24,99 €","-48%","https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"],
+["Pince à cheveux","Accessoires","1,99 €","3,99 €","-50%","https://images.unsplash.com/photo-1522335789203-aafd1fc54bc9?auto=format&fit=crop&w=700&q=80"],
+["Robe légère","Mode","9,99 €","19,99 €","-50%","https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80"],
+["Bougie déco","Maison","3,49 €","6,99 €","-50%","https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=700&q=80"],
+["Bracelet fin","Bijoux","2,49 €","4,99 €","-50%","https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"]
+].map(x=>({name:x[0],cat:x[1],price:x[2],old:x[3],tag:x[4],img:x[5]}));
+let cat="Tous",cart=[];
+const grid=document.getElementById("products");
+function render(){let q=document.getElementById("search").value.toLowerCase();grid.innerHTML=items.filter(p=>(cat==="Tous"||p.cat===cat)&&p.name.toLowerCase().includes(q)).map((p,i)=>`<article class="card"><span class="tag">${p.tag}</span><img src="${p.img}" alt="${p.name}"><div class="info"><div class="name">${p.name}</div><div class="price">${p.price}<span class="old">${p.old}</span></div><div class="seller">Vendeur démo</div><button onclick="add(${items.indexOf(p)})">Ajouter au panier</button></div></article>`).join("")}
+function add(i){cart.push(items[i]);document.getElementById("count").textContent=cart.length;document.getElementById("carttext").textContent=cart.length+" article(s) dans le panier : "+cart.map(x=>x.name).join(", ")}
+document.querySelectorAll("[data-cat]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-cat]").forEach(x=>x.classList.remove("active"));b.classList.add("active");cat=b.dataset.cat;render()});
+document.getElementById("search").addEventListener("input",render);render();
+</script>
+</body></html>
